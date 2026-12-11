@@ -1,0 +1,7 @@
+name = "cmd0616/mb-edge-worker-test-kit"
+version = "0.1.0"
+description = "A local test kit for MoonBit edge workers: request simulation and response assertions"
+license = "Apache-2.0"
+repository = "https://github.com/cmd0616/mb-edge-worker-test-kit"
+readme = "README.md"
+preferred_target = "native"
