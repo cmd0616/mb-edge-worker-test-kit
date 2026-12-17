@@ -122,7 +122,7 @@ delete
 |---|---|---|---|
 | 测试对象 | 用户 handler 纯函数 `(Request, Env, KV) -> Response`，不绑定框架 | `TestClient` 面向已用 ciallo 搭建的应用，走框架请求管线 | 面向运行中 API 的声明式测试与高并发压测 |
 | 跨步骤状态 | `Scenario` 把同一个 `env`/`kv` 顺序传给多步骤，验证"先写后读" | 以单请求测试与事务回滚为主 | 请求级测试 |
-| KV 过期 | `set_with_ttl` + `expire_before(now)`，注入式时钟、确定性 TTL | 生产级 `RedisKvStore` / D1 / ORM | 不涉及 |
+| KV 过期 | `set_with_ttl` + `expire_before(now)`，由调用方显式传入 now 做过期清理（无真实时钟依赖） | 生产级 `RedisKvStore` / D1 / ORM | 不涉及 |
 | 断言与报告 | 独立断言引擎 + 文本/摘要/JSON 报告，结构化 `AssertResult` | 框架内测试辅助 | 声明式断言 + 压测报告 |
 
 本项目的非目标：不做生产级路由运行时、类型化路由/OpenAPI/ORM/Redis（属于 `ciallo`），也不做 API 压测（属于 `moontide`）。它只占"边缘 handler 的本地、无服务、可注入依赖的单元验证"这一层。

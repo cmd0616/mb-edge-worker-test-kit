@@ -61,7 +61,7 @@ TestResponse {
 调用用户提供的 worker handler：
 
 ```text
-handler(request, env) -> response
+handler(request, env, kv) -> response
 ```
 
 ### 4.4 断言
@@ -80,7 +80,9 @@ body contains
 ```text
 TestEnv {
   vars
-  kv
+  region
+  worker_name
+  version
 }
 ```
 
@@ -129,8 +131,8 @@ Env Builder ──→ Handler Runner ──→ Response
 | `response.mbt` | 响应模型 |
 | `env.mbt` | 环境变量模拟 |
 | `kv.mbt` | 内存 KV 替身 |
-| `runner.mbt` | handler 调度 |
-| `assert.mbt` | 响应断言 |
+| `handler.mbt` | handler 调度与内置示例 |
+| `assertion.mbt` | 响应断言 |
 | `report.mbt` | 测试报告 |
 
 ## 8. 关键设计决策
