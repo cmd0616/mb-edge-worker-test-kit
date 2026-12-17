@@ -114,6 +114,19 @@ delete
 
 本项目的定位是 MoonBit 边缘函数开发体验中的本地测试层。
 
+### 与生态已有能力的差异
+
+诚实说明重合边界（初审反馈）：本地请求/环境注入与 `unmbt/ciallo-testing` 有交集，内存 KV/路由匹配与 `unmbt/ciallo` 有交集。差异不在单点能力，而在组合与定位：
+
+| 维度 | 本项目 | ciallo / ciallo-testing | unmbt/moontide |
+|---|---|---|---|
+| 测试对象 | 用户 handler 纯函数 `(Request, Env, KV) -> Response`，不绑定框架 | `TestClient` 面向已用 ciallo 搭建的应用，走框架请求管线 | 面向运行中 API 的声明式测试与高并发压测 |
+| 跨步骤状态 | `Scenario` 把同一个 `env`/`kv` 顺序传给多步骤，验证"先写后读" | 以单请求测试与事务回滚为主 | 请求级测试 |
+| KV 过期 | `set_with_ttl` + `expire_before(now)`，注入式时钟、确定性 TTL | 生产级 `RedisKvStore` / D1 / ORM | 不涉及 |
+| 断言与报告 | 独立断言引擎 + 文本/摘要/JSON 报告，结构化 `AssertResult` | 框架内测试辅助 | 声明式断言 + 压测报告 |
+
+本项目的非目标：不做生产级路由运行时、类型化路由/OpenAPI/ORM/Redis（属于 `ciallo`），也不做 API 压测（属于 `moontide`）。它只占"边缘 handler 的本地、无服务、可注入依赖的单元验证"这一层。
+
 ## 目录结构
 
 ```text
